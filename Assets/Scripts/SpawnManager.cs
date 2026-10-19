@@ -29,6 +29,12 @@ public class SpawnManager : MonoBehaviour
 
     void SpawnEnemyWave(int enemiesToSpawn)
     {
+        // Reset wave kills in GameManager at the start of every wave
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ResetWaveKills();
+        }
+
         for (int i = 0; i < enemiesToSpawn; i++) // Uses a for loop to spawn enemies based on the wave the player is on 
         {
             Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);

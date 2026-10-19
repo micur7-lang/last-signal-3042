@@ -32,10 +32,14 @@ public class PlayerShoot : MonoBehaviour
         // Binds the "K' key to the burst shot action
         if (Input.GetKeyDown(KeyCode.K) && !isBurstAvailable)
         {
-            // Unlocks the burst shot if the killcount is greater than or equal to 5
-            if (GameManager.Instance != null && GameManager.Instance.killCount >= burstKillRequirement)
+            // Unlocks the burst shot if the player's wave kills is greater than or equal to 5
+            if (GameManager.Instance != null && GameManager.Instance.currentWaveKills >= burstKillRequirement)
             {
-                StartCoroutine(FireBurstShot());
+                // Uses Burst Shot and deducts 5 from currentWaveKills
+                if (GameManager.Instance.AbilityUsage(burstKillRequirement))
+                {
+                    StartCoroutine(FireBurstShot());
+                }
             }
             else
             {

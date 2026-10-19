@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Player Stats")]
     public int killCount = 0;
+    public int currentWaveKills = 0; // Tracks kills in the current wave
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,5 +38,24 @@ public class GameManager : MonoBehaviour
     {
         killCount++; // Updates after every kill
         Debug.Log("Total Kills: " + killCount);
+    }
+
+    // Called whenever a new wave begins
+    public void ResetWaveKills()
+    {
+        currentWaveKills = 0; //reset curretWaveKills back to 0
+        Debug.Log("New wave started!");
+    }
+
+    // Spends wave kills to use either the burst shot or shockwave ability
+    public bool AbilityUsage(int amount)
+    {
+        if (currentWaveKills >= amount)
+        {
+            currentWaveKills -= amount;
+            Debug.Log("Ability Used!");
+            return true;
+        }
+        return false;
     }
 }
