@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
     public void AddKill()
     {
         killCount++; // Updates after every kill
+        currentWaveKills++; // Also updates after every kill
         Debug.Log("Total Kills: " + killCount);
     }
 
