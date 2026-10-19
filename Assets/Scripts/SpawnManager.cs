@@ -17,7 +17,7 @@ public class SpawnManager : MonoBehaviour
     void Update()
     {
         // Counts the remaining enemies in the arena
-        enemyCount = FindObjectsByType<EnemyBehavior>().Length;
+        enemyCount = FindObjectsOfType<EnemyBehavior>().Length;
 
         // When all enemies are destroyed, the next wave starts and that number of enemies spawn
         if (enemyCount == 0)
