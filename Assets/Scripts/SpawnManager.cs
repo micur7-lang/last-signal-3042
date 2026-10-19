@@ -16,8 +16,8 @@ public class SpawnManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Counts the remaining enemies in the arena
-        enemyCount = FindObjectsOfType<EnemyBehavior>().Length;
+        // Counts the remaining enemies in the arena - uses FindObjectsSortMode.None because it's considerably faster 
+        enemyCount = FindObjectsByType<EnemyBehavior>(FindObjectsSortMode.None).Length;
 
         // When all enemies are destroyed, the next wave starts and that number of enemies spawn
         if (enemyCount == 0)
