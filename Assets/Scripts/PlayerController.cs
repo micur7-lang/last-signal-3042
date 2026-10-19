@@ -24,8 +24,8 @@ public class PlayerController : MonoBehaviour
         float horizontalInput = Input.GetAxis("Horizontal");
         float verticalInput = Input.GetAxis("Vertical");
 
-        // Movement Direction
-        Vector3 movementDirection = new Vector3(horizontalInput, 0, verticalInput).normalized;
+        // Movement
+        Vector3 movement = new Vector3(horizontalInput, 0, verticalInput).normalized;
 
         // Player movement per frame
         transform.Translate(movement * moveSpeed * Time.deltaTime, Space.World);
@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
         // Rotates the player towards movement direction
         if (movement != Vector3.zero)
         {
-            Quaternion toRotation = Quaternion.LookRotation(movementDirection, Vector3.up);
+            Quaternion toRotation = Quaternion.LookRotation(movement, Vector3.up);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, 720 * Time.deltaTime);
         }
 
