@@ -20,13 +20,4 @@ public class ProjectileBehavior : MonoBehaviour
         // Move forward constantly in the direction it was spawned, which will be forward/outward to where the player is facing
         transform.Translate(Vector3.forward * speed * Time.deltaTime);
     }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Enemy"))
-        {
-            // Destroy bullets when hitting enemies or the wall of the arena
-            Destroy(gameObject);
-        }
-    }
 }
