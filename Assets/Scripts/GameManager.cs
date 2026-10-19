@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro; // Needed for TextMeshPro/UI use
 
 public class GameManager : MonoBehaviour
 {
@@ -9,10 +10,13 @@ public class GameManager : MonoBehaviour
     public int killCount = 0;
     public int currentWaveKills = 0; // Tracks kills in the current wave
 
+    [Header("UI Stats")]
+    public TextMeshProUGUI hudText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        UpdateUI();
     }
 
     // Update is called once per frame
@@ -38,6 +42,7 @@ public class GameManager : MonoBehaviour
     {
         killCount++; // Updates after every kill
         currentWaveKills++; // Also updates after every kill
+        UpdateUI();
         Debug.Log("Total Kills: " + killCount);
     }
 
@@ -45,6 +50,7 @@ public class GameManager : MonoBehaviour
     public void ResetWaveKills()
     {
         currentWaveKills = 0; //reset curretWaveKills back to 0
+        UpdateUI();
         Debug.Log("New wave started!");
     }
 
@@ -54,9 +60,18 @@ public class GameManager : MonoBehaviour
         if (currentWaveKills >= amount)
         {
             currentWaveKills -= amount;
+            UpdateUI();
             Debug.Log("Ability Used!");
             return true;
         }
         return false;
+    }
+
+    public void UpdateUI()
+    {
+        if (hudText != null)
+        {
+            hudText.text = $"Wave Kills: {currentWaveKills}\nTotal Kills: {killCount}\n\n[K] Burst (5 Wave Kills)\n[L] Shockwave (10 Wave Kills)";
+        }
     }
 }
