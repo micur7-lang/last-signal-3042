@@ -56,6 +56,11 @@ public class EnemyBehavior : MonoBehaviour
         health -= damageAmount;
         if (health <= 0)
         {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.AddKill(); //Logs after every kill
+            }
+
             Destroy(gameObject); // Destroy enemy, when health reaches 0
         }
     }
