@@ -9,9 +9,13 @@ public class PlayerShoot : MonoBehaviour
     public float fireRate = 0.2f; // How often/quick the player can shoot
     private float nextFireTime = 0.0f; //Next time the plyer can shoot due to fire rate
 
-    [Header("Burst Unlock Settings")]
-    public int burstKillRequirement = 5;
+    [Header("Burst/'K' Unlock Settings")]
+    public int burstKillRequirement = 5; // Needed kills to use
     private bool isBurstAvailable = false;
+
+    [Header("Shockwave/'L' Unlock Settings")]
+    public int shockwaveKillRequirement = 10; // Needed kills to use
+    public float shockwaveRadius = 10.0f; // How wide the shockwave will be
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -44,7 +48,24 @@ public class PlayerShoot : MonoBehaviour
             else
             {
                 //Tells the player the burst shot is unavailable if they attempt to use it without 5+ kills
-                Debug.Log("Burst Ability Locked! You need " + burstKillRequirement + " kills.");
+                Debug.Log("Burst Ability Locked! You need " + burstKillRequirement + " kills this wave.");
+            }
+
+            if (Input.GetKeyDown(KeyCode.L))
+            {
+            // Unlocks the shockwave if the player's wave kills is greater than or equal to 10
+                if (GameManager.Instance != null && GameManager.Instance.currentWaveKills >= shockwaveKillRequirement)
+                {
+                    // Uses Shockwave and deducts 10 from currentWaveKills
+                    if (GameManager.Instance.AbilityUsage(shockwaveKillRequirement))
+                    {
+                        TriggerShockwave(); //Triggers Shockwave, if available 
+                    }
+                }
+            }
+            else{
+                //Tells the player the shockwave is unavailable if they attempt to use it without 10+ kills
+                Debug.Log("Shockwave Ability Locked! You need " + shockwaveKillRequirement + " kills this wave.");
             }
         }
     }
@@ -67,5 +88,31 @@ public class PlayerShoot : MonoBehaviour
             yield return new WaitForSeconds(0.1f); //Waits 0.1 seconds after every shot
         }
         isBurstAvailable = false; // Locks the burst ability after using it
+    }
+
+    void TriggerShockwave()
+    {
+        Debug.Log("SHOCKWAVE ACTIVATED!");
+        
+        // Finds all colliders/enemies within the shockwave radius and damages them
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, shockwaveRadius);
+        foreach (var hitCollider in hitColliders)
+        {
+            if (hitCollider.CompareTag("Enemy"))
+            {
+                EnemyBehavior enemy = hitCollider.GetComponent<EnemyBehavior>();
+                if (enemy != null)
+                {
+                    enemy.TakeDamage(10); // Deals enough damage to instantly kill all enemies with 10 or less health
+                }
+            }
+        }
+    }
+
+    // Visually shows the Shockwave radius inside the Unity Scene view
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.cyan; // The radius will be cyan
+        Gizmos.DrawWireSphere(transform.position, shockwaveRadius); // This draws the radius sphere
     }
 }
