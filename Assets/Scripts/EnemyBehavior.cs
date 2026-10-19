@@ -13,7 +13,12 @@ public class EnemyBehavior : MonoBehaviour
     {
         enemyRb = GetComponent<Rigidbody>();
         // Automtically finds player object in the scene for tracking
-        player = GameObject.Find("Player");
+        player = GameObject.FindWithTag("Player");
+        
+        if (player == null)
+        {
+            player = GameObject.Find("Player"); //Finds the player using it's name if using it's tag fails
+        }
     }
 
     // Update is called once per frame
@@ -21,12 +26,18 @@ public class EnemyBehavior : MonoBehaviour
     {
         if (player != null)
         {
-            // Enemies will always look in the direction of the player 
+            // Direction of the player
             Vector3 lookDirection = (player.transform.position - transform.position).normalized;
             
             // Moves the enemies toward the player, while keeping their y position constant, in case the player jumps
             lookDirection.y = 0;
-            enemyRb.AddForce(lookDirection * speed);
+            transform.Translate(lookDirection * speed * Time.deltaTime, Space.World);
+
+            // Makes the enemies alwayss look in the direction of the player 
+            if (lookDirection != Vector3.zero)
+            {
+                transform.rotation = Quaternion.LookRotation(lookDirection);
+            }
         }
     }
 
