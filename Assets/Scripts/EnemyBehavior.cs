@@ -64,4 +64,19 @@ public class EnemyBehavior : MonoBehaviour
             Destroy(gameObject); // Destroy enemy, when health reaches 0
         }
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        // Check if enemy collides with Player
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.TakePlayerDamage(1); // Reduces Health by 1 if plyer gets hit
+            }
+
+            // Destroy enemy if they hit the player
+            Destroy(gameObject);
+        }
+    }
 }

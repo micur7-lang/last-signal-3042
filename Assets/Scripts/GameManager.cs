@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro; // Needed for TextMeshPro/UI use
+using UnityEngine.SceneManagement; // Needed to be able to switch between scenes
 
 public class GameManager : MonoBehaviour
 {
@@ -9,20 +10,30 @@ public class GameManager : MonoBehaviour
     [Header("Player Stats")]
     public int killCount = 0;
     public int currentWaveKills = 0; // Tracks kills in the current wave
+    public int maxHealth = 3;
+    public int currentHealth;
 
-    [Header("UI Stats")]
+    [Header("UI Control")]
     public TextMeshProUGUI hudText;
+    public GameObject gameOverPanel;
+
+    public bool isGameOver = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        currentHealth = maxHealth; //using variable for maxHealth because it may change due to difficulty settings
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(false);
+        }
         UpdateUI();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
     
     void Awake()
@@ -40,10 +51,14 @@ public class GameManager : MonoBehaviour
 
     public void AddKill()
     {
+        if (isGameOver)
+        {
+            return;
+        }
+
         killCount++; // Updates after every kill
         currentWaveKills++; // Also updates after every kill
         UpdateUI();
-        Debug.Log("Total Kills: " + killCount);
     }
 
     // Called whenever a new wave begins
@@ -51,7 +66,6 @@ public class GameManager : MonoBehaviour
     {
         currentWaveKills = 0; //reset curretWaveKills back to 0
         UpdateUI();
-        Debug.Log("New wave started!");
     }
 
     // Spends wave kills to use either the burst shot or shockwave ability
@@ -61,10 +75,47 @@ public class GameManager : MonoBehaviour
         {
             currentWaveKills -= amount;
             UpdateUI();
-            Debug.Log("Ability Used!");
             return true;
         }
         return false;
+    }
+
+    public void TakePlayerDamage(int damage)
+    {
+        if (isGameOver) return;
+
+        currentHealth -= damage;
+        if (currentHealth < 0)
+        {
+            currentHealth = 0;
+        }
+
+        UpdateUI();
+
+        if (currentHealth <= 0)
+        {
+            TriggerGameOver();
+        }
+    }
+
+    void TriggerGameOver()
+    {
+        isGameOver = true;
+        Debug.Log("GAME OVER!");
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true); //Activates the game over panel
+        }
+
+        // Freezes the game time when the game is over
+        Time.timeScale = 0f;
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f; // Reset time back to normal after restarting
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name); // Reloads the game scene
     }
 
     public void UpdateUI()
