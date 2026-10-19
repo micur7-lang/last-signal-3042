@@ -51,10 +51,10 @@ public class PlayerShoot : MonoBehaviour
                 Debug.Log("Burst Ability Locked! You need " + burstKillRequirement + " kills this wave.");
             }
         }
-        
+
         if (Input.GetKeyDown(KeyCode.L))
         {
-        // Unlocks the shockwave if the player's wave kills is greater than or equal to 10
+            // Unlocks the shockwave if the player's wave kills is greater than or equal to 10
             if (GameManager.Instance != null && GameManager.Instance.currentWaveKills >= shockwaveKillRequirement)
             {
                 // Uses Shockwave and deducts 10 from currentWaveKills
@@ -63,11 +63,12 @@ public class PlayerShoot : MonoBehaviour
                     TriggerShockwave(); //Triggers Shockwave, if available 
                 }
             }
-        }
-            else{
+            else
+            {
                 //Tells the player the shockwave is unavailable if they attempt to use it without 10+ kills
                 Debug.Log("Shockwave Ability Locked! You need " + shockwaveKillRequirement + " kills this wave.");
             }
+        }
     }
 
     void Shoot()
