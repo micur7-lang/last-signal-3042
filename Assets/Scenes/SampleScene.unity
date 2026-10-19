@@ -831,6 +831,9 @@ MonoBehaviour:
   spawnPoint: {fileID: 441754577}
   fireRate: 0.2
   burstKillRequirement: 5
+  shockwaveKillRequirement: 10
+  shockwaveRadius: 10
+  shockwavePrefab: {fileID: 3405136870455153798, guid: 1277f4c4228434b3d8507c7fd5279030, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

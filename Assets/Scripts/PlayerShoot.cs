@@ -17,6 +17,9 @@ public class PlayerShoot : MonoBehaviour
     public int shockwaveKillRequirement = 10; // Needed kills to use
     public float shockwaveRadius = 10.0f; // How wide the shockwave will be
 
+    [Header("Shockwave FX")]
+    public GameObject shockwavePrefab;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -94,6 +97,12 @@ public class PlayerShoot : MonoBehaviour
     void TriggerShockwave()
     {
         Debug.Log("SHOCKWAVE ACTIVATED!");
+
+        // Spawns shockwave particle effect at player's feet
+        if (shockwavePrefab != null)
+        {
+            Instantiate(shockwavePrefab, transform.position, Quaternion.identity);
+        }
         
         // Finds all colliders/enemies within the shockwave radius and damages them
         Collider[] hitColliders = Physics.OverlapSphere(transform.position, shockwaveRadius);
@@ -108,12 +117,5 @@ public class PlayerShoot : MonoBehaviour
                 }
             }
         }
-    }
-
-    // Visually shows the Shockwave radius inside the Unity Scene view
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.cyan; // The radius will be cyan
-        Gizmos.DrawWireSphere(transform.position, shockwaveRadius); // This draws the radius sphere
     }
 }
