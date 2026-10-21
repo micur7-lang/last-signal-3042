@@ -33,6 +33,7 @@ public class PlayerShoot : MonoBehaviour
         if (Input.GetKey(KeyCode.J) && Time.time >= nextFireTime)
         {
             nextFireTime = Time.time + fireRate;
+            
             Shoot();
         }
 
@@ -63,6 +64,7 @@ public class PlayerShoot : MonoBehaviour
                 // Uses Shockwave and deducts 10 from currentWaveKills
                 if (GameManager.Instance.AbilityUsage(shockwaveKillRequirement))
                 {
+                    
                     TriggerShockwave(); //Triggers Shockwave, if available 
                 }
             }
@@ -79,6 +81,12 @@ public class PlayerShoot : MonoBehaviour
         // Spawns the bullet prefab
         if (bulletPrefab != null && spawnPoint != null)
         {
+            if (AudioManager.Instance != null)
+            {
+                // Plays "shootSound" after hitting the "J" key 
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.shootSound);
+            }
+
             Instantiate(bulletPrefab, spawnPoint.position, spawnPoint.rotation);
         }
     }
@@ -86,9 +94,16 @@ public class PlayerShoot : MonoBehaviour
     IEnumerator FireBurstShot() // Shoots 5 quick bullets in a row
     {
         isBurstAvailable = true;
+
+        // Plays a short indicator sound to let the player know they used their Burst shot
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.burstSound);
+        }
+
         for (int i = 0; i < 5; i++)
         {
-            Shoot();
+            Shoot(); // Shoots 5 times and plays the shootSound 5 times as well 
             yield return new WaitForSeconds(0.1f); //Waits 0.1 seconds after every shot
         }
         isBurstAvailable = false; // Locks the burst ability after using it
@@ -101,6 +116,12 @@ public class PlayerShoot : MonoBehaviour
         // Spawns shockwave particle effect at player's feet
         if (shockwavePrefab != null)
         {
+            if (AudioManager.Instance != null)
+            {
+                // Plays "shockwaveSound" if the player hits the "L" key and shockwave is available
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.shockwaveSound);
+            }
+
             Instantiate(shockwavePrefab, transform.position, Quaternion.identity);
         }
         

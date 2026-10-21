@@ -76,6 +76,12 @@ public class EnemyBehavior : MonoBehaviour
                 GameManager.Instance.AddKill(); //Logs after every kill
             }
 
+            if (AudioManager.Instance != null)
+            {
+                // Plays "killSound" when an enemy is destroyed
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.killSound);
+            }
+
             Destroy(gameObject); // Destroy enemy, when health reaches 0
         }
     }

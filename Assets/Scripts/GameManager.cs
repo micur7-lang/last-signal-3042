@@ -90,6 +90,12 @@ public class GameManager : MonoBehaviour
             currentHealth = 0;
         }
 
+        // Plays "playerHurtSound" if the player gets hit by an enemy
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.playerHurtSound);
+        }
+
         UpdateUI();
 
         if (currentHealth <= 0)
