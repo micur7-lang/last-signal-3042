@@ -2,7 +2,11 @@ using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
-    public GameObject enemyPrefab;
+    [Header("Enemy Prefabs")]
+    public GameObject standardEnemyPrefab;
+    public GameObject fastEnemyPrefab;
+
+    [Header("Wave Settings")]
     private float spawnRange = 12.0f;
     public int enemyCount;
     public int waveNumber = 1;
@@ -16,6 +20,9 @@ public class SpawnManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Stops spawning or counting enemies if the game is over
+        if (GameManager.Instance != null && GameManager.Instance.isGameOver) return;
+
         // Counts the remaining enemies in the arena - uses FindObjectsSortMode.None because it's considerably faster 
         enemyCount = FindObjectsByType<EnemyBehavior>(FindObjectsSortMode.None).Length;
 
@@ -23,21 +30,36 @@ public class SpawnManager : MonoBehaviour
         if (enemyCount == 0)
         {
             waveNumber++;
+
+            // Reset ability tracking for the new wave before it starts
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.ResetWaveKills();
+            }
+
             SpawnEnemyWave(waveNumber);
         }
     }
 
-    void SpawnEnemyWave(int enemiesToSpawn)
+    void SpawnEnemyWave(int wave)
     {
+        int standardToSpawn = wave;
+        int fastToSpawn = (wave >= 2) ? (wave / 2) : 0; // Fast enemies start spawning in Wave 2, and increase by 1 each wave after
+     
         // Reset wave kills in GameManager at the start of every wave
         if (GameManager.Instance != null)
         {
             GameManager.Instance.ResetWaveKills();
         }
 
-        for (int i = 0; i < enemiesToSpawn; i++) // Uses a for loop to spawn enemies based on the wave the player is on 
+        for (int i = 0; i < standardToSpawn; i++) // Uses a for loop to spawn normal enemies based on the wave the player is on 
         {
-            Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
+            Instantiate(standardEnemyPrefab, GenerateSpawnPosition(), Quaternion.identity);
+        }
+
+        for (int i = 0; i < fastToSpawn; i++) // Uses a for loop to spawn fast enemies based on the wave the player is on 
+        {
+            Instantiate(fastEnemyPrefab, GenerateSpawnPosition(), Quaternion.identity);
         }
     }
 

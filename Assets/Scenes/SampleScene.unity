@@ -360,7 +360,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8542a17a1089746e8bea12e6154db8f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 5935954835568891765, guid: 0162d59a7764a4082bc6bdb05779a637, type: 3}
+  standardEnemyPrefab: {fileID: 5935954835568891765, guid: 0162d59a7764a4082bc6bdb05779a637, type: 3}
+  fastEnemyPrefab: {fileID: 4693856889370027481, guid: 8f3f4e9ae25764fbeb5977cd64e49ae7, type: 3}
   enemyCount: 0
   waveNumber: 1
 --- !u!4 &103018530

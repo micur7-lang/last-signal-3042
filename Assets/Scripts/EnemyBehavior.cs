@@ -2,8 +2,12 @@ using UnityEngine;
 
 public class EnemyBehavior : MonoBehaviour
 {
+    public enum EnemyType { Standard, FastChaser } //Current types of enemies
+
+    [Header("Enemy Configuration")]
+    public EnemyType type = EnemyType.Standard;
     public float speed = 3.5f;
-    public int health = 1; //Starting Enemy Health
+    public int health = 3; //Starting Enemy Health
     
     private Rigidbody enemyRb;
     private GameObject player;
@@ -24,7 +28,8 @@ public class EnemyBehavior : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (player != null)
+        // Enemies chase the player only when game is active and player exists
+        if (player != null && GameManager.Instance != null && !GameManager.Instance.isGameOver)
         {
             // Direction of the player
             Vector3 lookDirection = (player.transform.position - transform.position).normalized;
@@ -48,6 +53,16 @@ public class EnemyBehavior : MonoBehaviour
         {
             Destroy(other.gameObject);
             TakeDamage(1); //The enemy takes damage, rather than immediately being destroyed if being hit
+        }
+
+        // Logic for if the enemy touches the player, rather than hit by a bullet
+        else if (other.CompareTag("Player"))
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.TakePlayerDamage(1);
+            }
+            Destroy(gameObject);
         }
     }
 
