@@ -7,7 +7,7 @@ public class EnemyBehavior : MonoBehaviour
     [Header("Enemy Configuration")]
     public EnemyType type = EnemyType.Standard;
     public float speed = 3.5f;
-    public int health = 3; //Starting Enemy Health
+    public int health = 2; //Starting/Default Standard Enemy Health
     
     private Rigidbody enemyRb;
     private GameObject player;
