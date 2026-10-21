@@ -128,7 +128,7 @@ public class GameManager : MonoBehaviour
     {
         if (hudText != null)
         {
-            hudText.text = $"Wave Kills: {currentWaveKills}\nTotal Kills: {killCount}\n\n[K] Burst (5 Wave Kills)\n[L] Shockwave (10 Wave Kills)";
+            hudText.text = $"HP: {currentHealth}/{maxHealth}\nWave Kills: {currentWaveKills}\nTotal Kills: {killCount}\n\n[K] Burst (5 Wave Kills)\n[L] Shockwave (10 Wave Kills)";
         }
     }
 }
