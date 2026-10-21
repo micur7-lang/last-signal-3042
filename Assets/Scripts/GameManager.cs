@@ -23,6 +23,9 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         currentHealth = maxHealth; //using variable for maxHealth because it may change due to difficulty settings
+        killCount = 0;
+        currentWaveKills = 0;
+
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(false);
@@ -107,7 +110,6 @@ public class GameManager : MonoBehaviour
     void TriggerGameOver()
     {
         isGameOver = true;
-        Debug.Log("GAME OVER!");
 
         if (gameOverPanel != null)
         {
