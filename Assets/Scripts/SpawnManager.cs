@@ -23,7 +23,7 @@ public class SpawnManager : MonoBehaviour
         // Stops spawning or counting enemies if the game is over
         if (GameManager.Instance != null && GameManager.Instance.isGameOver) return;
 
-        // Counts the remaining enemies in the arena - uses FindObjectsSortMode.None because it's considerably faster 
+        // Counts the remaining enemies in the arena - uses FindObjectsSortMode.None because it's considerably faster
         enemyCount = FindObjectsByType<EnemyBehavior>(FindObjectsSortMode.None).Length;
 
         // When all enemies are destroyed, the next wave starts and that number of enemies spawn
@@ -43,27 +43,27 @@ public class SpawnManager : MonoBehaviour
 
     void SpawnEnemyWave(int wave)
     {
-        int standardToSpawn = wave;
+        int standardToSpawn = Mathf.Max(1, Mathf.RoundToInt(wave * GameSettings.GetEnemyCountMultiplier())); // Amit: difficulty
         int fastToSpawn = (wave >= 2) ? (wave / 2) : 0; // Fast enemies start spawning in Wave 2, and increase by 1 each wave after
-     
+
         // Reset wave kills in GameManager at the start of every wave
         if (GameManager.Instance != null)
         {
             GameManager.Instance.ResetWaveKills();
         }
 
-        for (int i = 0; i < standardToSpawn; i++) // Uses a for loop to spawn normal enemies based on the wave the player is on 
+        for (int i = 0; i < standardToSpawn; i++) // Uses a for loop to spawn normal enemies based on the wave the player is on
         {
             Instantiate(standardEnemyPrefab, GenerateSpawnPosition(), Quaternion.identity);
         }
 
-        for (int i = 0; i < fastToSpawn; i++) // Uses a for loop to spawn fast enemies based on the wave the player is on 
+        for (int i = 0; i < fastToSpawn; i++) // Uses a for loop to spawn fast enemies based on the wave the player is on
         {
             Instantiate(fastEnemyPrefab, GenerateSpawnPosition(), Quaternion.identity);
         }
     }
 
-    private Vector3 GenerateSpawnPosition() //Generates a random enemy spawn position, instead of using the same one 
+    private Vector3 GenerateSpawnPosition() //Generates a random enemy spawn position, instead of using the same one
     {
         float spawnPosX = Random.Range(-spawnRange, spawnRange);
         float spawnPosZ = Random.Range(-spawnRange, spawnRange);
