@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
@@ -9,7 +8,6 @@ public class HUDManager : MonoBehaviour
 
     [Header("Top Left - Health and Kills")]
     public TextMeshProUGUI hpText;
-    public Image hpBarFill;
     public TextMeshProUGUI killsText;
 
     [Header("Top Center - Wave")]
@@ -62,14 +60,17 @@ public class HUDManager : MonoBehaviour
         GameManager gm = GameManager.Instance;
         if (gm == null) return;
 
-        // ----- Health -----
+        // ----- Health: hearts + numbers -----
         if (hpText != null)
         {
-            hpText.text = "HP  " + gm.currentHealth + " / " + gm.maxHealth;
-        }
-        if (hpBarFill != null && gm.maxHealth > 0)
-        {
-            hpBarFill.fillAmount = (float)gm.currentHealth / gm.maxHealth;
+            // Full hearts in red, lost hearts in dark grey, then "5/5" after them
+            string hearts = "";
+            for (int i = 0; i < gm.maxHealth; i++)
+            {
+                if (i < gm.currentHealth) hearts += "<color=#FF3B30>♥</color> ";
+                else hearts += "<color=#3A4550>♥</color> ";
+            }
+            hpText.text = hearts + " <size=70%><color=#CFEFFF>" + gm.currentHealth + "/" + gm.maxHealth + "</color></size>";
         }
 
         // ----- Kills -----
