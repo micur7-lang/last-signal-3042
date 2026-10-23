@@ -84,6 +84,6 @@ public class SpawnManager : MonoBehaviour
     {
         float spawnPosX = Random.Range(-spawnRange, spawnRange);
         float spawnPosZ = Random.Range(-spawnRange, spawnRange);
-        return new Vector3(spawnPosX, 1, spawnPosZ);
+        return new Vector3(spawnPosX, 0, spawnPosZ);
     }
 }
