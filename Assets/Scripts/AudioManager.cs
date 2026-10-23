@@ -9,7 +9,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("Audio Clips")]
     public AudioClip shootSound; //Plays after the player shoots
-    public AudioClip burstSound; // Only plays when the player activates the burst shot
+    //public AudioClip burstSound; // Only plays when the player activates the burst shot
     public AudioClip shockwaveSound; // Only plays when the player activates the shockwave
     public AudioClip killSound; // Plays when an enenmy is destroyed 
     public AudioClip playerHurtSound; // Plays only when the player gets hit

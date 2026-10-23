@@ -96,10 +96,10 @@ public class PlayerShoot : MonoBehaviour
         isBurstAvailable = true;
 
         // Plays a short indicator sound to let the player know they used their Burst shot
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(AudioManager.Instance.burstSound);
-        }
+        //if (AudioManager.Instance != null)
+        //{
+          //  AudioManager.Instance.PlaySFX(AudioManager.Instance.burstSound);
+        //}
 
         for (int i = 0; i < 5; i++)
         {
