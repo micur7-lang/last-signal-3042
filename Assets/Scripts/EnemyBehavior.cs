@@ -9,6 +9,9 @@ public class EnemyBehavior : MonoBehaviour
     public float speed = 3.5f;
     public int health = 2; //Starting/Default Standard Enemy Health
 
+    [Header("VFX Prefabs")]
+    public GameObject deathEffectPrefab; //Explosion effect when an enemy dies
+
     private Rigidbody enemyRb;
     private GameObject player;
 
@@ -82,6 +85,12 @@ public class EnemyBehavior : MonoBehaviour
             {
                 // Plays "killSound" when an enemy is destroyed
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.killSound);
+            }
+
+            // Spawns death particle effect when an enemy is destroyed
+            if (deathEffectPrefab != null)
+            {
+                Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
             }
 
             Destroy(gameObject); // Destroy enemy, when health reaches 0

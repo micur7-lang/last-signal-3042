@@ -124,3 +124,4 @@ MonoBehaviour:
   type: 1
   speed: 7
   health: 1
+  deathEffectPrefab: {fileID: 5365203770229596516, guid: b4417e1db9b6a47cb81858dc740cc5ae, type: 3}
