@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement; // Needed to be able to switch between scenes
 
 public class GameManager : MonoBehaviour
 {
-    
     public static GameManager Instance;
 
     [Header("Player Stats")]
@@ -22,6 +21,7 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        maxHealth = GameSettings.GetStartingHP(); // Amit: difficulty (Easy 7 / Medium 5 / Hard 3)
         currentHealth = maxHealth; //using variable for maxHealth because it may change due to difficulty settings
         killCount = 0;
         currentWaveKills = 0;
@@ -38,7 +38,7 @@ public class GameManager : MonoBehaviour
     {
 
     }
-    
+
     void Awake()
     {
         // Allows GameManager and it's variables to be easily accessible from any script

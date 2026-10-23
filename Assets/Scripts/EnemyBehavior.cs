@@ -8,7 +8,7 @@ public class EnemyBehavior : MonoBehaviour
     public EnemyType type = EnemyType.Standard;
     public float speed = 3.5f;
     public int health = 2; //Starting/Default Standard Enemy Health
-    
+
     private Rigidbody enemyRb;
     private GameObject player;
 
@@ -18,11 +18,13 @@ public class EnemyBehavior : MonoBehaviour
         enemyRb = GetComponent<Rigidbody>();
         // Automtically finds player object in the scene for tracking
         player = GameObject.FindWithTag("Player");
-        
+
         if (player == null)
         {
             player = GameObject.Find("Player"); //Finds the player using it's name if using it's tag fails
         }
+
+        speed = speed * GameSettings.GetEnemySpeedMultiplier(); // Amit: difficulty (Easy 0.8x / Medium 1x / Hard 1.3x)
     }
 
     // Update is called once per frame
@@ -33,12 +35,12 @@ public class EnemyBehavior : MonoBehaviour
         {
             // Direction of the player
             Vector3 lookDirection = (player.transform.position - transform.position).normalized;
-            
+
             // Moves the enemies toward the player, while keeping their y position constant, in case the player jumps
             lookDirection.y = 0;
             transform.Translate(lookDirection * speed * Time.deltaTime, Space.World);
 
-            // Makes the enemies alwayss look in the direction of the player 
+            // Makes the enemies alwayss look in the direction of the player
             if (lookDirection != Vector3.zero)
             {
                 transform.rotation = Quaternion.LookRotation(lookDirection);
@@ -52,7 +54,7 @@ public class EnemyBehavior : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             Destroy(other.gameObject);
-            TakeDamage(1); //The enemy takes damage, rather than immediately being destroyed if being hit
+            TakeDamage(1 + SynergyCardManager.bonusDamage); // Amit: +DAMAGE card adds to bullet damage
         }
 
         // Logic for if the enemy touches the player, rather than hit by a bullet
