@@ -11,6 +11,8 @@ public class SpawnManager : MonoBehaviour
     public int enemyCount;
     public int waveNumber = 1;
 
+    private bool waitingForCard = false; // Amit: true while the synergy card screen is open
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -26,19 +28,34 @@ public class SpawnManager : MonoBehaviour
         // Counts the remaining enemies in the arena - uses FindObjectsSortMode.None because it's considerably faster
         enemyCount = FindObjectsByType<EnemyBehavior>(FindObjectsSortMode.None).Length;
 
-        // When all enemies are destroyed, the next wave starts and that number of enemies spawn
-        if (enemyCount == 0)
+        // When all enemies are destroyed, show synergy cards (Amit), then the next wave starts after a card is picked
+        if (enemyCount == 0 && !waitingForCard)
         {
-            waveNumber++;
-
-            // Reset ability tracking for the new wave before it starts
-            if (GameManager.Instance != null)
+            if (SynergyCardManager.Instance != null)
             {
-                GameManager.Instance.ResetWaveKills();
+                waitingForCard = true;
+                SynergyCardManager.Instance.ShowCards();
             }
-
-            SpawnEnemyWave(waveNumber);
+            else
+            {
+                StartNextWave(); // fallback if there's no card system in the scene
+            }
         }
+    }
+
+    // Amit: called by SynergyCardManager after the player picks a card
+    public void StartNextWave()
+    {
+        waitingForCard = false;
+        waveNumber++;
+
+        // Reset ability tracking for the new wave before it starts
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ResetWaveKills();
+        }
+
+        SpawnEnemyWave(waveNumber);
     }
 
     void SpawnEnemyWave(int wave)

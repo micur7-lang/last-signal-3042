@@ -54,7 +54,7 @@ public class EnemyBehavior : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             Destroy(other.gameObject);
-            TakeDamage(1); //The enemy takes damage, rather than immediately being destroyed if being hit
+            TakeDamage(1 + SynergyCardManager.bonusDamage); // Amit: +DAMAGE card adds to bullet damage
         }
 
         // Logic for if the enemy touches the player, rather than hit by a bullet
