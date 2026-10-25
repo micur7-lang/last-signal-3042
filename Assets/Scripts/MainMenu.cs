@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
@@ -9,10 +10,15 @@ public class MainMenu : MonoBehaviour
     public GameObject difficultyPanel;
     public GameObject howToPlayPanel;
     public GameObject creditsPanel;
+    public GameObject settingsPanel;
 
     // Text inside the difficulty popup
     public TextMeshProUGUI difficultyNameText;
     public TextMeshProUGUI difficultyDescriptionText;
+
+    // Settings
+    public Slider volumeSlider;
+    public TextMeshProUGUI volumeLabel;
 
     // Name of the game scene to load
     public string gameSceneName = "SampleScene";
@@ -21,6 +27,13 @@ public class MainMenu : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1f;   // make sure game isn't paused when coming back from game over
+
+        // Load saved volume (defaults to 100% the first time)
+        float savedVolume = PlayerPrefs.GetFloat("MasterVolume", 1f);
+        AudioListener.volume = savedVolume;
+        if (volumeSlider != null) volumeSlider.SetValueWithoutNotify(savedVolume);
+        UpdateVolumeLabel(savedVolume);
+
         ShowMain();
     }
 
@@ -38,6 +51,7 @@ public class MainMenu : MonoBehaviour
         difficultyPanel.SetActive(false);
         howToPlayPanel.SetActive(false);
         creditsPanel.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(false);
     }
 
     // START GAME opens the popup ON TOP of the main menu (main menu stays visible behind it)
@@ -60,9 +74,15 @@ public class MainMenu : MonoBehaviour
         creditsPanel.SetActive(true);
     }
 
+    public void ShowSettings()
+    {
+        mainPanel.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(true);
+    }
+
     // ---------- Difficulty popup buttons ----------
 
-    // ▶ arrow: Easy -> Medium -> Hard -> Easy
+    // > arrow: Easy -> Medium -> Hard -> Easy
     public void NextDifficulty()
     {
         GameSettings.difficulty = GameSettings.difficulty + 1;
@@ -70,7 +90,7 @@ public class MainMenu : MonoBehaviour
         UpdateDifficultyText();
     }
 
-    // ◀ arrow: Hard -> Medium -> Easy -> Hard
+    // < arrow: Hard -> Medium -> Easy -> Hard
     public void PreviousDifficulty()
     {
         GameSettings.difficulty = GameSettings.difficulty - 1;
@@ -84,7 +104,25 @@ public class MainMenu : MonoBehaviour
         SceneManager.LoadScene(gameSceneName);
     }
 
+    // ---------- Settings ----------
+
+    // Called by the volume slider (0 = mute, 1 = full volume)
+    public void SetVolume(float value)
+    {
+        AudioListener.volume = value;                // changes ALL game sound
+        PlayerPrefs.SetFloat("MasterVolume", value); // remembers it next time
+        UpdateVolumeLabel(value);
+    }
+
     // ---------- Helpers ----------
+
+    void UpdateVolumeLabel(float value)
+    {
+        if (volumeLabel != null)
+        {
+            volumeLabel.text = "VOLUME  " + Mathf.RoundToInt(value * 100) + "%";
+        }
+    }
 
     void UpdateDifficultyText()
     {
