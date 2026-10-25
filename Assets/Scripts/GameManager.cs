@@ -86,6 +86,7 @@ public class GameManager : MonoBehaviour
     public void TakePlayerDamage(int damage)
     {
         if (isGameOver) return;
+        if (PowerUpManager.shieldActive) return;
 
         currentHealth -= damage;
         if (currentHealth < 0)
