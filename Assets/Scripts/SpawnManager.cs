@@ -80,10 +80,33 @@ public class SpawnManager : MonoBehaviour
         }
     }
 
-    private Vector3 GenerateSpawnPosition() //Generates a random enemy spawn position, instead of using the same one
+        // Amit: random spot INSIDE the arena and never too close to the player
+    private Vector3 GenerateSpawnPosition()
     {
-        float spawnPosX = Random.Range(-spawnRange, spawnRange);
-        float spawnPosZ = Random.Range(-spawnRange, spawnRange);
-        return new Vector3(spawnPosX, 0, spawnPosZ);
+        // Use the Arena Floor's real edges if it exists, otherwise fall back to spawnRange
+        float minX = -spawnRange, maxX = spawnRange, minZ = -spawnRange, maxZ = spawnRange;
+        GameObject floor = GameObject.Find("Arena Floor");
+        if (floor != null && floor.GetComponent<Renderer>() != null)
+        {
+            Bounds b = floor.GetComponent<Renderer>().bounds;
+            minX = b.min.x + 1f; maxX = b.max.x - 1f;
+            minZ = b.min.z + 1f; maxZ = b.max.z - 1f;
+        }
+
+        // Find the player so we don't spawn on top of them
+        PlayerController player = FindFirstObjectByType<PlayerController>();
+        float minDistanceFromPlayer = 5f;
+
+        Vector3 spawnPos = Vector3.zero;
+        for (int tries = 0; tries < 20; tries++)
+        {
+            spawnPos = new Vector3(Random.Range(minX, maxX), 1, Random.Range(minZ, maxZ));
+
+            if (player == null) break;
+
+            Vector3 playerFlat = new Vector3(player.transform.position.x, 1, player.transform.position.z);
+            if (Vector3.Distance(spawnPos, playerFlat) >= minDistanceFromPlayer) break; // far enough, use it
+        }
+        return spawnPos;
     }
 }
