@@ -20,6 +20,10 @@ public class PlayerShoot : MonoBehaviour
     [Header("Shockwave FX")]
     public GameObject shockwavePrefab;
 
+    [Header("Muzzle Flash FX")]
+    public Light muzzleFlashLight;
+    public float flashDuration = 0.08f; //How long the flash is when you shoot a projectile
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -86,6 +90,13 @@ public class PlayerShoot : MonoBehaviour
                 // Plays "shootSound" after hitting the "J" key 
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.shootSound);
             }
+
+            // Triggers Muzzle Flash Light after every shot
+            if (muzzleFlashLight != null)
+            {
+                StartCoroutine(TriggerMuzzleFlash());
+            }
+
             // Calculate flight direction using Player facing vector (ignores hand animation)
             Vector3 shootDirection = transform.forward;
             shootDirection.y = 0f; // Keep trajectory level along the ground
@@ -98,15 +109,16 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
+    IEnumerator TriggerMuzzleFlash() //Flashes an orange/yellow light after every shot
+     {
+        muzzleFlashLight.enabled = true;
+        yield return new WaitForSeconds(flashDuration);
+        muzzleFlashLight.enabled = false;
+    }
+
     IEnumerator FireBurstShot() // Shoots 5 quick bullets in a row
     {
         isBurstAvailable = true;
-
-        // Plays a short indicator sound to let the player know they used their Burst shot
-        //if (AudioManager.Instance != null)
-        //{
-          //  AudioManager.Instance.PlaySFX(AudioManager.Instance.burstSound);
-        //}
 
         for (int i = 0; i < 5; i++)
         {
