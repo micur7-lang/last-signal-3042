@@ -86,8 +86,15 @@ public class PlayerShoot : MonoBehaviour
                 // Plays "shootSound" after hitting the "J" key 
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.shootSound);
             }
+            // Calculate flight direction using Player facing vector (ignores hand animation)
+            Vector3 shootDirection = transform.forward;
+            shootDirection.y = 0f; // Keep trajectory level along the ground
+            shootDirection.Normalize();
 
-            Instantiate(bulletPrefab, spawnPoint.position, spawnPoint.rotation);
+            Quaternion bulletRotation = Quaternion.LookRotation(shootDirection);
+
+            // Spawns bullets at gun's muzzle but maakes sure the bullets shoot towards the player's facing direction
+            Instantiate(bulletPrefab, spawnPoint.position, bulletRotation);
         }
     }
 
