@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6c5c356f6e5a1214fa59dd796acb63e3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6c5c356f6e5a1214fa59dd796acb63e3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -51,6 +51,18 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 6c5c356f6e5a1214fa59dd796acb63e3, type: 3}
       propertyPath: m_Name
       value: P_RSG_IAF_Pilot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 6c5c356f6e5a1214fa59dd796acb63e3, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: cfe8adcfd79774782b2379811e25e858, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 6c5c356f6e5a1214fa59dd796acb63e3, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 6c5c356f6e5a1214fa59dd796acb63e3, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

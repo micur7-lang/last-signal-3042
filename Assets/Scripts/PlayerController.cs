@@ -10,11 +10,13 @@ public class PlayerController : MonoBehaviour
     public bool isGrounded = true;
 
     private Rigidbody playerRb;
+    private Animator anim;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerRb = GetComponent<Rigidbody>();
+        anim = GetComponentInChildren<Animator>();
     }
 
     // Update is called once per frame
@@ -42,6 +44,20 @@ public class PlayerController : MonoBehaviour
         {
             playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isGrounded = false;
+        }
+
+        // Calculate player's current movement speed
+        float currentSpeed = movement.magnitude * moveSpeed;
+
+        // Dynamically changes the speed value for the player animations
+        if (anim != null)
+        {
+            anim.SetFloat("Speed", currentSpeed);
+        }
+
+        if (anim == null)
+        {
+            Debug.LogError("Animator NOT found on Player or any child objects!");
         }
     }
 
