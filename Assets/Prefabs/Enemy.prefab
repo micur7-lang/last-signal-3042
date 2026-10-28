@@ -98,7 +98,9 @@ MonoBehaviour:
   type: 0
   speed: 3.5
   health: 2
+  knockbackForce: 6
   deathEffectPrefab: {fileID: 5365203770229596516, guid: b4417e1db9b6a47cb81858dc740cc5ae, type: 3}
+  impactEffectPrefab: {fileID: 166508371399888620, guid: afc9ffa7a436d404aba2a66334d7fb6d, type: 3}
 --- !u!1001 &1185715059136672662
 PrefabInstance:
   m_ObjectHideFlags: 0

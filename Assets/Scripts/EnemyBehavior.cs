@@ -8,9 +8,11 @@ public class EnemyBehavior : MonoBehaviour
     public EnemyType type = EnemyType.Standard;
     public float speed = 3.5f;
     public int health = 2; //Starting/Default Standard Enemy Health
+    public float knockbackForce = 6f; //How much knockback an enemy takes if shot
 
     [Header("VFX Prefabs")]
     public GameObject deathEffectPrefab; //Explosion effect when an enemy dies
+    public GameObject impactEffectPrefab; // Hit effecct when an enemy is shot
 
     private Rigidbody enemyRb;
     private GameObject player;
@@ -56,6 +58,20 @@ public class EnemyBehavior : MonoBehaviour
         // When an enemy is hit by a bullet, it destroys the bullet
         if (other.CompareTag("Bullet"))
         {
+            // Gets the push direction for where the enemy will be pushed
+            Vector3 hitDirection = (transform.position - other.transform.position).normalized;
+            hitDirection.y = 0; // Keeps the enemy on the ground
+
+            // Applies Knockback
+            ApplyKnockback(hitDirection, knockbackForce);
+
+            // Spawn the enemy impact effect at the position the bullet hit
+            if (impactEffectPrefab != null)
+            {
+                GameObject fx = Instantiate(impactEffectPrefab, other.transform.position, Quaternion.LookRotation(-other.transform.forward));
+                Destroy(fx, 0.4f); // Destroys the effect after 0.4 seconds
+            }
+
             Destroy(other.gameObject);
             TakeDamage(1 + SynergyCardManager.bonusDamage); // Amit: +DAMAGE card adds to bullet damage
         }
@@ -94,6 +110,18 @@ public class EnemyBehavior : MonoBehaviour
             }
 
             Destroy(gameObject); // Destroy enemy, when health reaches 0
+        }
+    }
+
+    public void ApplyKnockback(Vector3 direction, float force)
+    {
+        if (enemyRb != null)
+        {
+            // Stops the enemy's velocity so consecutive shots can apply correct knockback
+            enemyRb.linearVelocity = Vector3.zero; 
+        
+            // Pushes the enemy back in the direction they were hit
+            enemyRb.AddForce(direction * force, ForceMode.Impulse);
         }
     }
 
