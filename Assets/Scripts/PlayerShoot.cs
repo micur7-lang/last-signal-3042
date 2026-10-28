@@ -150,7 +150,7 @@ public class PlayerShoot : MonoBehaviour
         {
             if (hitCollider.CompareTag("Enemy"))
             {
-                EnemyBehavior enemy = hitCollider.GetComponent<EnemyBehavior>();
+                Enemy enemy = hitCollider.GetComponent<Enemy>();
                 if (enemy != null)
                 {
                     enemy.TakeDamage(10); // Deals enough damage to instantly kill all enemies with 10 or less health

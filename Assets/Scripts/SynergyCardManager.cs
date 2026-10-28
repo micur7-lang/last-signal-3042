@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class SynergyCardManager : MonoBehaviour
 {
     public static SynergyCardManager Instance;
-    public static int bonusDamage = 0; // read by EnemyBehavior when a bullet hits
+    public static int bonusDamage = 0; // read by Enemy.cs when a bullet hits
 
     [Header("UI")]
     public GameObject cardPanel;

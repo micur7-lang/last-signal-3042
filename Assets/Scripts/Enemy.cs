@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyBehavior : MonoBehaviour
+public class Enemy : MonoBehaviour
 {
     public enum EnemyType { Standard, FastChaser } //Current types of enemies
 

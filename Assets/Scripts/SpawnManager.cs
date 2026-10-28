@@ -26,7 +26,7 @@ public class SpawnManager : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.isGameOver) return;
 
         // Counts the remaining enemies in the arena - uses FindObjectsSortMode.None because it's considerably faster
-        enemyCount = FindObjectsByType<EnemyBehavior>(FindObjectsSortMode.None).Length;
+        enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
 
         // When all enemies are destroyed, show synergy cards (Amit), then the next wave starts after a card is picked
         if (enemyCount == 0 && !waitingForCard)
