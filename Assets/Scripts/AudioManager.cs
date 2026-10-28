@@ -6,8 +6,10 @@ public class AudioManager : MonoBehaviour
 
     [Header("Audio Source")]
     public AudioSource efxSource; // Source of the SFX
+    public AudioSource musicSource; // Source for Background Music
 
     [Header("Audio Clips")]
+    public AudioClip bgMusic;
     public AudioClip shootSound; //Plays after the player shoots
     //public AudioClip burstSound; // Only plays when the player activates the burst shot
     public AudioClip shockwaveSound; // Only plays when the player activates the shockwave
@@ -17,7 +19,7 @@ public class AudioManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        PlayMusic(bgMusic);
     }
 
     // Update is called once per frame
@@ -36,6 +38,16 @@ public class AudioManager : MonoBehaviour
         else
         {
             Destroy(gameObject); // Makes sure no duplicate AudioManager's are made if it's already in use
+        }
+    }
+
+    public void PlayMusic(AudioClip musicClip)
+    {
+        if (musicClip != null && musicSource != null)
+        {
+            musicSource.clip = musicClip;
+            musicSource.loop = true; // Loops the bgm continuously
+            musicSource.Play();
         }
     }
 
