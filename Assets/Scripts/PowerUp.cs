@@ -30,6 +30,13 @@ public class PowerUp : MonoBehaviour
             {
                 PowerUpManager.Instance.Activate(type);
             }
+
+            // Plays power-up sound effect
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.powerUpSound);
+            }
+
             Destroy(gameObject);
         }
     }

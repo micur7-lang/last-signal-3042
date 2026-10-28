@@ -15,6 +15,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip shockwaveSound; // Only plays when the player activates the shockwave
     public AudioClip killSound; // Plays when an enenmy is destroyed 
     public AudioClip playerHurtSound; // Plays only when the player gets hit
+    public AudioClip powerUpSound;     // Plays when picking up a power-up
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

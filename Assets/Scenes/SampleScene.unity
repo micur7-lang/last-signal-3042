@@ -561,6 +561,7 @@ MonoBehaviour:
   shockwaveSound: {fileID: 8300000, guid: 5c9859ae02b07456d8c233e1989d2fa7, type: 3}
   killSound: {fileID: 8300000, guid: 5454419b45b654d65aae2cd4a5c10774, type: 3}
   playerHurtSound: {fileID: 8300000, guid: 60a9aa539a429404a97a2c8bd8f03b7b, type: 3}
+  powerUpSound: {fileID: 8300000, guid: e6a1ec4c428414514a694cf0a4f3dd67, type: 3}
 --- !u!4 &60277509
 Transform:
   m_ObjectHideFlags: 0
