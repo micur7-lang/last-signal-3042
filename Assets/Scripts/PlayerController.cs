@@ -22,9 +22,9 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Inputs for vertical and horizontal movement
-        float horizontalInput = Input.GetAxis("Horizontal");
-        float verticalInput = Input.GetAxis("Vertical");
+        // Raw Inputs for vertical and horizontal movement to limit uncontrollble spinning when idle
+        float horizontalInput = Input.GetAxisRaw("Horizontal");
+        float verticalInput = Input.GetAxisRaw("Vertical");
 
         // Movement
         Vector3 movement = new Vector3(horizontalInput, 0, verticalInput).normalized;
@@ -32,8 +32,8 @@ public class PlayerController : MonoBehaviour
         // Player movement per frame
         transform.Translate(movement * moveSpeed * Time.deltaTime, Space.World);
 
-        // Rotates the player towards movement direction
-        if (movement != Vector3.zero)
+        // Rotates the player towards movement direction, only if it's the players intent
+        if (movement.sqrMagnitude > 0.01f)
         {
             Quaternion toRotation = Quaternion.LookRotation(movement, Vector3.up);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, 720 * Time.deltaTime);
