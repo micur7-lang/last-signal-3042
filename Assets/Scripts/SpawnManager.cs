@@ -28,9 +28,16 @@ public class SpawnManager : MonoBehaviour
         // Counts the remaining enemies in the arena - uses FindObjectsSortMode.None because it's considerably faster
         enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
 
-        // When all enemies are destroyed, show synergy cards (Amit), then the next wave starts after a card is picked
         if (enemyCount == 0 && !waitingForCard)
         {
+            // Checks if the player passed Wave 10 / win condition (if not already in Endless Mode)
+            if (waveNumber == 10 && GameManager.Instance != null && !GameManager.Instance.isEndlessMode)
+            {
+                GameManager.Instance.TriggerVictory();
+                return;
+            }
+
+            // When all enemies are destroyed, show synergy cards (Amit), then the next wave starts after a card is picked
             if (SynergyCardManager.Instance != null)
             {
                 waitingForCard = true;
@@ -38,7 +45,7 @@ public class SpawnManager : MonoBehaviour
             }
             else
             {
-                StartNextWave(); // fallback if there's no card system in the scene
+                StartNextWave();
             }
         }
     }

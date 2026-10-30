@@ -147,9 +147,9 @@ public class HUDManager : MonoBehaviour
         if (winPanel != null)
         {
             GameManager gm = GameManager.Instance;
-            if (finalStatsText != null && gm != null)
+            if (winStatsText != null && gm != null)
             {
-                finalStatsText.text = "You survived 10 waves and can now escape!\nEnemies defeated: " + gm.killCount;
+                winStatsText.text = "You survived 10 waves and can now escape!\nEnemies defeated: " + gm.killCount;
             }
 
             winPanel.SetActive(true);

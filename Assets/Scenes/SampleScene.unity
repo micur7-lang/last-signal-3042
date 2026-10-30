@@ -865,7 +865,7 @@ GameObject:
   - component: {fileID: 145888129}
   - component: {fileID: 145888128}
   m_Layer: 5
-  m_Name: FinalStats
+  m_Name: WinStats
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1535,8 +1535,8 @@ MonoBehaviour:
   finalStatsText: {fileID: 756555156}
   winStatsText: {fileID: 0}
   spawnManager: {fileID: 103018529}
-  gameOverPanel: {fileID: 0}
-  winPanel: {fileID: 0}
+  gameOverPanel: {fileID: 1905615790}
+  winPanel: {fileID: 1788635954}
 --- !u!1 &290391564
 GameObject:
   m_ObjectHideFlags: 0
@@ -5538,7 +5538,7 @@ MonoBehaviour:
   currentHealth: 0
   hudText: {fileID: 1059241547}
   gameOverPanel: {fileID: 1905615790}
-  winPanel: {fileID: 0}
+  winPanel: {fileID: 1788635954}
   isGameOver: 0
   hasWon: 0
   isEndlessMode: 0
@@ -6847,7 +6847,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 284643609}
         m_TargetAssemblyTypeName: HUDManager, Assembly-CSharp
-        m_MethodName: OnRestartButtonClicked
+        m_MethodName: OnContinueRunButtonClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
