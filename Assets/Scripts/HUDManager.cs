@@ -24,10 +24,15 @@ public class HUDManager : MonoBehaviour
     public int shockwaveCost = 10;
 
     [Header("Game Over")]
-    public TextMeshProUGUI finalStatsText;
+    public TextMeshProUGUI finalStatsText; //stats displayed when you die
+    public TextMeshProUGUI winStatsText; //stats displayed when you pass wave 10
 
     [Header("Other Scripts")]
     public SpawnManager spawnManager;
+
+    [Header("Panels")]
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject winPanel;
 
     // Colors (match the menu theme)
     private Color readyColor = new Color32(255, 161, 48, 255);    // orange FFA130
@@ -137,10 +142,51 @@ public class HUDManager : MonoBehaviour
         powerUpTimeLeft = duration;
     }
 
+    public void ShowWinScreen()
+    {
+        if (winPanel != null)
+        {
+            GameManager gm = GameManager.Instance;
+            if (finalStatsText != null && gm != null)
+            {
+                finalStatsText.text = "You survived 10 waves and can now escape!\nEnemies defeated: " + gm.killCount;
+            }
+
+            winPanel.SetActive(true);
+            Time.timeScale = 0f; // Freezes/pauses the game
+        }
+    }
+
+    public void HideWinScreen()
+    {
+        if (winPanel != null)
+        {
+            winPanel.SetActive(false);
+        }
+    }
+    
     // ----- Game over button -----
     public void GoToMainMenu()
     {
         Time.timeScale = 1f; // unfreeze before leaving
         SceneManager.LoadScene("MainMenu");
+    }
+
+    // ----- Restart Button -----
+    public void OnRestartButtonClicked()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RestartGame();
+        }
+    }
+
+    // ----- Continue Button (After wave 10) -----
+    public void OnContinueRunButtonClicked()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ContinueRun();
+        }
     }
 }

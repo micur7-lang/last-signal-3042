@@ -15,8 +15,12 @@ public class GameManager : MonoBehaviour
     [Header("UI Control")]
     public TextMeshProUGUI hudText;
     public GameObject gameOverPanel;
+    public GameObject winPanel;
 
+    [Header("Game State")]
     public bool isGameOver = false;
+    public bool hasWon = false;
+    public bool isEndlessMode = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,10 +30,21 @@ public class GameManager : MonoBehaviour
         killCount = 0;
         currentWaveKills = 0;
 
+        // Reset run states
+        isGameOver = false;
+        hasWon = false;
+        isEndlessMode = false;
+
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(false);
         }
+
+        if (winPanel != null)
+        {
+            winPanel.SetActive(false);
+        }
+
         UpdateUI();
     }
 
@@ -119,6 +134,39 @@ public class GameManager : MonoBehaviour
 
         // Freezes the game time when the game is over
         Time.timeScale = 0f;
+    }
+
+    public void TriggerVictory()
+    {
+        if (isGameOver || isEndlessMode) return; //Doesn't trigger if game over screen is active or the player is on an endless run
+
+        hasWon = true;
+
+        if (HUDManager.Instance != null)
+        {
+            HUDManager.Instance.ShowWinScreen();
+        }
+        else if (winPanel != null)
+        {
+            winPanel.SetActive(true);
+            Time.timeScale = 0f;
+        }
+    }
+
+    public void ContinueRun()
+    {
+        isEndlessMode = true;
+        hasWon = false;
+        Time.timeScale = 1f; // Unfreezes/unpauses game
+
+        if (HUDManager.Instance != null)
+        {
+            HUDManager.Instance.HideWinScreen();
+        }
+        else if (winPanel != null)
+        {
+            winPanel.SetActive(false);
+        }
     }
 
     public void RestartGame()
