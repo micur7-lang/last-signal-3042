@@ -10,7 +10,7 @@ public class PowerUpManager : MonoBehaviour
 
     [Header("Spawning")]
     public float spawnInterval = 12f;  // seconds between spawns
-    public float spawnRange = 10f;     // how far from the center they can appear
+    public float spawnRange = 10f;     // fallback area if the Arena Floor isn't found
     public int maxOnField = 2;         // never more than this many at once
 
     [Header("Effects")]
@@ -82,13 +82,24 @@ public class PowerUpManager : MonoBehaviour
         // Don't flood the arena
         if (FindObjectsByType<PowerUp>(FindObjectsSortMode.None).Length >= maxOnField) return;
 
-        // Pick a random spot that isn't right on top of the player
-        Vector3 spawnPos = Vector3.zero;
-        for (int tries = 0; tries < 10; tries++)
+        // Arena edges from the floor
+        float minX = -spawnRange, maxX = spawnRange, minZ = -spawnRange, maxZ = spawnRange;
+        GameObject floor = GameObject.Find("Arena Floor");
+        if (floor != null && floor.GetComponent<Renderer>() != null)
         {
-            spawnPos = new Vector3(Random.Range(-spawnRange, spawnRange), 1f, Random.Range(-spawnRange, spawnRange));
-            if (player == null || Vector3.Distance(spawnPos, player.transform.position) > 4f) break;
+            Bounds b = floor.GetComponent<Renderer>().bounds;
+            minX = b.min.x + 1f; maxX = b.max.x - 1f;
+            minZ = b.min.z + 1f; maxZ = b.max.z - 1f;
         }
+
+        // Spawn 5-12 units from the player so it's reachable but takes a little effort
+        Vector3 center = (player != null) ? player.transform.position : Vector3.zero;
+        Vector2 direction = Random.insideUnitCircle.normalized;
+        float distance = Random.Range(5f, 12f);
+
+        float x = Mathf.Clamp(center.x + direction.x * distance, minX, maxX);
+        float z = Mathf.Clamp(center.z + direction.y * distance, minZ, maxZ);
+        Vector3 spawnPos = new Vector3(x, 1f, z);
 
         GameObject prefab = powerUpPrefabs[Random.Range(0, powerUpPrefabs.Length)];
         Instantiate(prefab, spawnPos, prefab.transform.rotation);
