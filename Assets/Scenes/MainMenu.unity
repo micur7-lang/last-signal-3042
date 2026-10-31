@@ -447,11 +447,14 @@ MonoBehaviour:
   m_text: "<color=#FFA130><b>CREATED BY</b></color>\nMichael Curbeam\nAmit Bhattarai\n\n<color=#FFA130><b>COURSE</b></color>\nCOSC
     332: Game Design and Development - Fall 2026\n\n<color=#FFA130><b>ASSETS</b></color>\nUnity
     Learn / COSC 332 course library assets\nFont: Liberation Sans (TextMesh Pro)\n\n<color=#FFA130><b>AUDIO</b></color>\nMusic
-    and sound effects: to be added\n\n<color=#FFA130><b>BUILT WITH</b></color>\nUnity
-    6\n\n<color=#FFA130><b>MODELS</b></color>\n3D Character & Monster Models:\nZombie
-    Character Model \u2014 ArtStore3D\nShirtless Zombie Model \u2014 Studio New Punch\nSurvivor
-    Character Model \u2014 RetroStyle Games\n\n<color=#FFA130><b>SFX</b></color>\nAudio
-    & Sound Effects:\nGunshot, Zombie, and Hurt SFX \u2014 Pixabay\n\n<color=#FFA130><b>ANIMATIONS<b></color>\nAnimations:\n"
+    and sound effects: Obtained via Pixabay (Royalty Free / CC0).\n\n<color=#FFA130><b>BUILT
+    WITH</b></color>\nUnity 6 (6000.0.56f1)\n \n<color=#FFA130><b>MODELS</b></color>\n3D
+    Character & Monster Models:\nZombie Character Model \u2014 ArtStore3D\nShirtless
+    Zombie Model \u2014 Studio New Punch\nSurvivor Character Model \u2014 RetroStyle
+    Games\nAK-74 Gun Model \u2014 Simon Mercuzot\n\n<color=#FFA130><b>SFX</b></color>\nAudio
+    & Sound Effects:\nGunshot, Zombie, and Hurt SFX \u2014 Obtained via Pixabay (Royalty
+    Free / CC0)\n\n<color=#FFA130><b>ANIMATIONS<b></color>\nAnimations: Obtained
+    via Mixamo under the free Adobe Software License Agreement"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
