@@ -72,11 +72,17 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
-    void UpdateVolumeLabel(float value)
+        void UpdateVolumeLabel(float value)
     {
-        if (volumeLabel != null)
-        {
-            volumeLabel.text = "VOLUME  " + Mathf.RoundToInt(value * 100) + "%";
-        }
+        if (volumeLabel == null) return;
+
+        // 20 signal bars: orange = on, dark grey = off (matches the main menu Settings)
+        int totalBars = 20;
+        int onBars = Mathf.RoundToInt(value * totalBars);
+
+        string bars = "<color=#FFA130>" + new string('|', onBars) + "</color>"
+                    + "<color=#3A4550>" + new string('|', totalBars - onBars) + "</color>";
+
+        volumeLabel.text = "VOLUME   " + bars + "   " + Mathf.RoundToInt(value * 100) + "%";
     }
 }
