@@ -69,6 +69,7 @@ We can confirm that:
     * **Zombie 1 (Low Poly)** by ARTSTORE3D via Unity Asset Store (Standard Unity Asset License)
     * **IAF Pilot - Rigged Low Poly WW2 Character 3D Model** by RETROSTYLE GAMES via Unity Asset Store (Standard Unity Asset License)
     * **FREE Shirtless Zombie** by STUDIO NEW PUNCH via Unity Asset Store (Standard Unity Asset License)
+    * **The Wasteland LITE** by AQUARIUS MAX via Unity Asset Store (Standard Unity Asset License)
 * **3D Character & Enemy Animations Origins:** Sourced from **Adobe Mixamo** (mixamo.com). Used under the free Adobe Software License Agreement for character rigging and Mecanim Animator controllers (Idle, Run, Attack, Hit, and Death states).
     * **Zombie Walk** by Adobe via Mixamo
     * **Zombie Running** by Adobe via Mixamo
