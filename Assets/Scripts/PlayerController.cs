@@ -12,6 +12,9 @@ public class PlayerController : MonoBehaviour
     private Rigidbody playerRb;
     private Animator anim;
     
+    // Vector3 to store input from Update and pass to FixedUpdate
+    private Vector3 movementInput;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -26,16 +29,13 @@ public class PlayerController : MonoBehaviour
         float horizontalInput = Input.GetAxisRaw("Horizontal");
         float verticalInput = Input.GetAxisRaw("Vertical");
 
-        // Movement
-        Vector3 movement = new Vector3(horizontalInput, 0, verticalInput).normalized;
-
-        // Player movement per frame
-        transform.Translate(movement * moveSpeed * Time.deltaTime, Space.World);
+        // Player Movement
+        movementInput = new Vector3(horizontalInput, 0, verticalInput).normalized;
 
         // Rotates the player towards movement direction, only if it's the players intent
-        if (movement.sqrMagnitude > 0.01f)
+        if (movementInput.sqrMagnitude > 0.01f)
         {
-            Quaternion toRotation = Quaternion.LookRotation(movement, Vector3.up);
+            Quaternion toRotation = Quaternion.LookRotation(movementInput, Vector3.up);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, 720 * Time.deltaTime);
         }
 
@@ -47,7 +47,7 @@ public class PlayerController : MonoBehaviour
         }
 
         // Calculate player's current movement speed
-        float currentSpeed = movement.magnitude * moveSpeed;
+        float currentSpeed = movementInput.magnitude * moveSpeed;
 
         // Dynamically changes the speed value for the player animations
         if (anim != null)
@@ -59,6 +59,14 @@ public class PlayerController : MonoBehaviour
         {
             Debug.LogError("Animator NOT found on Player or any child objects!");
         }
+    }
+
+    // FixedUpdate runs at a reliable rate for physics calculations so the player doesn't move past obstacles
+    void FixedUpdate()
+    {
+        // Move via Rigidbody position to respect collisions with obstacles
+        Vector3 newPosition = playerRb.position + movementInput * moveSpeed * Time.fixedDeltaTime;
+        playerRb.MovePosition(newPosition);
     }
 
     private void OnCollisionEnter(Collision collision)
